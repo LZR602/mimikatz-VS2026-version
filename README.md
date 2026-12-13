@@ -92,36 +92,30 @@ lsadump::dcsync /user:domain\krbtgt /domain:lab.local
 ```
 
 ## Build
-`mimikatz` is in the form of a Visual Studio Solution and a WinDDK driver (optional for main operations), so prerequisites are:
-* for `mimikatz` and `mimilib` : Visual Studio 2010, 2012 or 2013 for Desktop (**2013 Express for Desktop is free and supports x86 & x64** - http://www.microsoft.com/download/details.aspx?id=44914)
-* _for `mimikatz driver`, `mimilove` (and `ddk2003` platform) : Windows Driver Kit **7.1** (WinDDK) - http://www.microsoft.com/download/details.aspx?id=11800_
+`mimikatz` is in the form of a Visual Studio Solution and a WDK driver (optional for main operations), so prerequisites are:
+* for `mimikatz` and `mimilib` : Visual Studio 2026 for Desktop (**2026 Express for Desktop is free and supports ARM64 & x64** -https://visualstudio.microsoft.com/downloads/ )
+* _for `mimikatz driver`, `mimilove` (and `WDK` platform) : WDK - http://www.microsoft.com/download/details.aspx?id=11800_
 
 `mimikatz` uses `SVN` for source control, but is now available with `GIT` too!
-You can use any tools you want to sync, even incorporated `GIT` in Visual Studio 2013 =)
+You can use any tools you want to sync, even incorporated `GIT` in Visual Studio 2026 =)
 
 ### Synchronize!
-* GIT URL is  : https://github.com/gentilkiwi/mimikatz.git
-* SVN URL is  : https://github.com/gentilkiwi/mimikatz/trunk
-* ZIP file is : https://github.com/gentilkiwi/mimikatz/archive/master.zip
+* GIT URL is  : https://github.com/LZR602/mimikatz-VS2026-version.git
+* SVN URL is  : https://github.com/LZR602//mimikatz-VS2026-version/trunk
+* ZIP file is : https://github.com/LZR602/mimikatz-VS2026-version/archive/master.zip
 
 ### Build the solution
 * After opening the solution, `Build` / `Build Solution` (you can change architecture)
-* `mimikatz` is now built and ready to be used! (`Win32` / `x64` even `ARM64` if you're lucky)
-  * you can have error `MSB3073` about `_build_.cmd` and `mimidrv`, it's because the driver cannot be build without Windows Driver Kit **7.1** (WinDDK), but `mimikatz` and `mimilib` are OK.
+* `mimikatz` is now built and ready to be used! (`x64` / `ARM64` if you're lucky)
 
-### ddk2003
-With this optional MSBuild platform, you can use the WinDDK build tools, and the default `msvcrt` runtime (smaller binaries, no dependencies)
+### WDK
+With this optional MSBuild platform, you can use the WDK build tools, and the default `msvcrt` runtime (smaller binaries, no dependencies)
 
-For this optional platform, Windows Driver Kit **7.1** (WinDDK) - http://www.microsoft.com/download/details.aspx?id=11800 and Visual Studio **2010** are mandatory, even if you plan to use Visual Studio 2012 or 2013 after.
+For this optional platform, WDK - https://learn.microsoft.com/zh-cn/windows-hardware/drivers/download-the-wdk and Visual Studio **2026** are mandatory.
 
 Follow instructions:
 * https://blog.gentilkiwi.com/programmation/executables-runtime-defaut-systeme
 * _https://blog.gentilkiwi.com/cryptographie/api-systemfunction-windows#winheader_
-
-## Continuous Integration
-`mimikatz` project is available on AppVeyor - https://ci.appveyor.com/project/gentilkiwi/mimikatz
-
-Its status is: ![AppVeyor CI status](https://ci.appveyor.com/api/projects/status/github/gentilkiwi/mimikatz?svg=true&retina=true)
 
 ## Licence
 CC BY 4.0 licence - https://creativecommons.org/licenses/by/4.0/
